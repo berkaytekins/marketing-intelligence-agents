@@ -65,7 +65,7 @@ Read per store, per country and per locale, against the previous weeks. The last
 
 ## review-analyst
 
-**Model:** Sonnet · **Tier:** draft only.
+**Model:** Sonnet.
 
 - Clusters new reviews by theme and sentiment and passes product insights to the product team.
 - Checks when the in-app rating prompt fires.
@@ -87,7 +87,7 @@ Read per store, per country and per locale, against the previous weeks. The last
 
 ## listing-change-drafter
 
-**Model:** Sonnet · **Tier:** after approval only.
+**Model:** Sonnet.
 
 | Lane | What goes in it | Who ships it |
 |---|---|---|

@@ -1,7 +1,7 @@
 # weekly-changelog
 
 **Role:** Drafts what shipped this week, across the website, the app, marketing operations and CRM operations, and publishes it to the team workspace after approval.
-**Tier:** read-only while drafting; writes the changelog after approval · **Model:** Opus, high effort: grouping commits into outcomes needs judgment.
+**Model:** Opus, high effort: grouping commits into outcomes needs judgment.
 **Triggered by:** a weekly schedule, after the organic report.
 
 [Back to the team](../../README.md#the-agents)

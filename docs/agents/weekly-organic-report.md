@@ -1,7 +1,7 @@
 # weekly-organic-report
 
 **Role:** Every Monday, turns the week's search, AI answer and organic lead data into a management dashboard with one headline and five notes.
-**Tier:** T0, permanently. It never writes to a platform · **Model:** Opus, medium effort, for the coordinator.
+**Model:** Opus, medium effort, for the coordinator.
 **Triggered by:** a weekly schedule.
 
 [Back to the team](../../README.md#the-agents)
@@ -32,7 +32,7 @@
 ## ai-keywords-collector
 
 **Role:** A fixed collection job for the report. No judgment, just the same calls every week.
-**Tier:** T0 · **Model:** Sonnet, low effort: the calls and the output shape are fixed.
+**Model:** Sonnet, low effort: the calls and the output shape are fixed.
 
 - Reads AI visibility from the CRM's AEO tool without changing its prompts, and keyword and backlink snapshots from the SEO tool.
 - Writes two state files the build script reads.

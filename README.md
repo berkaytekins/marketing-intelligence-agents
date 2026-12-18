@@ -44,25 +44,25 @@ The outreach loop runs the day after the watchdog because it reuses the watchdog
 
 ## The agents
 
-| Agent | Role | Tier | Model |
-|---|---|---|---|
-| [weekly-organic-report](docs/agents/weekly-organic-report.md) | Coordinator: writes the week's headline and five notes from a computed digest | T0 | Opus |
-| [ai-keywords-collector](docs/agents/weekly-organic-report.md#ai-keywords-collector) | Pulls AI visibility, share of voice and keyword snapshots with fixed calls | T0 | Sonnet (low effort) |
-| [seo-aeo-watchdog](docs/agents/seo-aeo-watchdog.md) | Coordinator: fans out four checks, merges findings into proposals | T0 | Opus |
-| [search-performance](docs/agents/seo-aeo-watchdog.md#search-performance) | Position drops, low click-through, click loss, cannibalization, locale shifts | T0 | Sonnet |
-| [ai-visibility](docs/agents/seo-aeo-watchdog.md#ai-visibility) | Citations in AI answers, AI Overview presence, AI referral traffic | T0 | Sonnet |
-| [site-health](docs/agents/seo-aeo-watchdog.md#site-health) | Indexing, rendered head, crawler access, machine-readable files, sitemap changes | T0 | Haiku |
-| [news-scout](docs/agents/seo-aeo-watchdog.md#news-scout) | Search and AI platform changes, confirmed against primary sources | T0 | Haiku |
-| [fix-drafter](docs/agents/seo-aeo-watchdog.md#fix-drafter) | Turns one approved proposal into one draft pull request | Draft PR only | Sonnet |
-| [aeo-outreach](docs/agents/aeo-outreach.md) | Gets the product onto the list pages AI assistants cite | Draft only | Sonnet |
-| [weekly-changelog](docs/agents/weekly-changelog.md) | Drafts the week's shipped work from merges and logs | Publishes after approval | Opus |
-| [aso-data-collector](docs/agents/app-store-intelligence.md#aso-data-collector) | Script: store funnel, ratings, ranks, competitor snapshots | T0 | none (script) |
-| [listing-auditor](docs/agents/app-store-intelligence.md#listing-auditor) | Metadata and listing rule checks | T0 | Sonnet |
-| [keyword-strategist](docs/agents/app-store-intelligence.md#keyword-strategist) | Per-locale keyword opportunities and field proposals | T0 | Sonnet |
-| [review-analyst](docs/agents/app-store-intelligence.md#review-analyst) | Review themes and sentiment, reply drafts | Draft only | Sonnet |
-| [competitor-watcher](docs/agents/app-store-intelligence.md#competitor-watcher) | Competitor listing and rank changes | T0 | Haiku |
-| [aso-weekly-report](docs/agents/app-store-intelligence.md#aso-weekly-report) | Coordinator: funnel plus findings into P0, P1 and P2 proposals | T0 | Opus |
-| [listing-change-drafter](docs/agents/app-store-intelligence.md#listing-change-drafter) | Prepares approved changes per locale, in two lanes | After approval | Sonnet |
+| Agent | Role | Model |
+|---|---|---|
+| [weekly-organic-report](docs/agents/weekly-organic-report.md) | Coordinator: writes the week's headline and five notes from a computed digest | Opus |
+| [ai-keywords-collector](docs/agents/weekly-organic-report.md#ai-keywords-collector) | Pulls AI visibility, share of voice and keyword snapshots with fixed calls | Sonnet (low effort) |
+| [seo-aeo-watchdog](docs/agents/seo-aeo-watchdog.md) | Coordinator: fans out four checks, merges findings into proposals | Opus |
+| [search-performance](docs/agents/seo-aeo-watchdog.md#search-performance) | Position drops, low click-through, click loss, cannibalization, locale shifts | Sonnet |
+| [ai-visibility](docs/agents/seo-aeo-watchdog.md#ai-visibility) | Citations in AI answers, AI Overview presence, AI referral traffic | Sonnet |
+| [site-health](docs/agents/seo-aeo-watchdog.md#site-health) | Indexing, rendered head, crawler access, machine-readable files, sitemap changes | Haiku |
+| [news-scout](docs/agents/seo-aeo-watchdog.md#news-scout) | Search and AI platform changes, confirmed against primary sources | Haiku |
+| [fix-drafter](docs/agents/seo-aeo-watchdog.md#fix-drafter) | Turns one approved proposal into one draft pull request | Sonnet |
+| [aeo-outreach](docs/agents/aeo-outreach.md) | Gets the product onto the list pages AI assistants cite | Sonnet |
+| [weekly-changelog](docs/agents/weekly-changelog.md) | Drafts the week's shipped work from merges and logs | Opus |
+| [aso-data-collector](docs/agents/app-store-intelligence.md#aso-data-collector) | Script: store funnel, ratings, ranks, competitor snapshots | none (script) |
+| [listing-auditor](docs/agents/app-store-intelligence.md#listing-auditor) | Metadata and listing rule checks | Sonnet |
+| [keyword-strategist](docs/agents/app-store-intelligence.md#keyword-strategist) | Per-locale keyword opportunities and field proposals | Sonnet |
+| [review-analyst](docs/agents/app-store-intelligence.md#review-analyst) | Review themes and sentiment, reply drafts | Sonnet |
+| [competitor-watcher](docs/agents/app-store-intelligence.md#competitor-watcher) | Competitor listing and rank changes | Haiku |
+| [aso-weekly-report](docs/agents/app-store-intelligence.md#aso-weekly-report) | Coordinator: funnel plus findings into P0, P1 and P2 proposals | Opus |
+| [listing-change-drafter](docs/agents/app-store-intelligence.md#listing-change-drafter) | Prepares approved changes per locale, in two lanes | Sonnet |
 
 ## Guardrails
 
@@ -76,7 +76,7 @@ The outreach loop runs the day after the watchdog because it reuses the watchdog
 
 ## Walkthrough
 
-A fake week of the watchdog.
+A week of the watchdog, start to finish.
 
 1. **Prepare.** Scripts pull the sitemap and diff it against last week, pull search analytics and URL inspection, check robots rules for search and AI crawlers, fetch `llms.txt`, read manual AI performance exports, and run the site's meta audit. Every threshold is computed here. One step fails (an export is missing); it is recorded and the run continues.
 2. **Fan out.** The coordinator sends four briefs in one message. `search-performance` finds a page that lost clicks after a title change. `ai-visibility` finds a prompt group where a competitor's list page is now cited instead of the product. `site-health` finds two new pages missing from the sitemap. `news-scout` confirms one platform change from an official source.

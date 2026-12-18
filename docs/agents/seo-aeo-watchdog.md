@@ -1,7 +1,7 @@
 # seo-aeo-watchdog
 
 **Role:** A weekly check of the whole site for search engines and AI answer engines. Turns findings into a ranked backlog of proposals, and approved proposals into draft pull requests.
-**Tier:** T0 for the scheduled run; draft pull requests only, in an interactive session · **Model:** Opus for the coordinator.
+**Model:** Opus for the coordinator.
 **Triggered by:** a weekly schedule, covering the previous Monday to Sunday.
 
 [Back to the team](../../README.md#the-agents)

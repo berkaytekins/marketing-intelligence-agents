@@ -1,7 +1,7 @@
 # aeo-outreach
 
 **Role:** Gets the product listed on the third-party "best software" pages that AI assistants cite when people ask for recommendations.
-**Tier:** draft only. It never sends · **Model:** Sonnet.
+**Model:** Sonnet.
 **Triggered by:** a weekly schedule, the day after the watchdog.
 
 [Back to the team](../../README.md#the-agents)
